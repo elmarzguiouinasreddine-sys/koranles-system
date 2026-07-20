@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <title>Koranles Systeem</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f4f4f9; padding: 20px; }
+        .container { background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); max-width: 1000px; margin: auto; }
+        input, select { padding: 10px; margin: 5px 0; width: 100%; box-sizing: border-box; }
+        button { cursor: pointer; background: #6200ea; color: white; border: none; padding: 10px; border-radius: 5px; width: 100%; margin-top: 10px; font-weight: bold; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 14px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background: #f8f9fa; }
+    </style>
+</head>
+<body>
+
+<div id="loginScherm" class="container">
+    <h2>Inloggen</h2>
+    <input type="text" id="user" placeholder="Gebruikersnaam">
+    <input type="password" id="pass" placeholder="Wachtwoord">
+    <button onclick="login()">Inloggen</button>
+</div>
+
+<div id="dashboard" class="container" style="display:none;">
+    <h2>Dashboard</h2>
+    <button onclick="location.reload()" style="background:#6c757d;">Uitloggen</button>
+    <hr>
+
+    <div id="adminForm" style="display:none;">
+        <h3>Admin: Nieuwe Aanmelding</h3>
+        <input type="text" id="ouder" placeholder="Naam Ouder">
+        <select id="ouderType"><option>Vader</option><option>Moeder</option></select>
+        <input type="text" id="kind" placeholder="Naam Kind">
+        <select id="geslacht"><option>Man</option><option>Vrouw</option></select>
+        <input type="text" id="adres" placeholder="Adres">
+        <input type="text" id="telefoon" placeholder="Telefoon">
+        <textarea id="medisch" placeholder="Medische gegevens"></textarea>
+        <button onclick="slaAanmeldingOp()">Aanmelding Opslaan</button>
+    </div>
+
+    <h3>Medewerker: Registratie</h3>
+    <div style="background:#f9f9f9; padding:15px; border-radius:5px;">
+        <h4>Aanwezigheid Kind</h4>
+        <input type="text" id="kindAanw" placeholder="Naam Kind">
+        <input type="date" id="datumAanw">
+        <select id="status"><option>Aanwezig</option><option>Afwezig</option><option>Te laat</option></select>
+        <button onclick="slaAanwezigheidOp()" style="background:#28a745;">Aanwezigheid Opslaan</button>
+        
+        <h4>Urenregistratie</h4>
+        <input type="date" id="datumUren">
+        <input type="number" id="urenInput" placeholder="Aantal uren">
+        <button onclick="slaUrenOp()" style="background:#fd7e14;">Uren Opslaan</button>
+    </div>
+
+    <div id="overzichtPanel" style="margin-top:20px;">
+        <h3>Financieel & Overzicht</h3>
+        <div id="finBox"></div>
+        <div id="tabelContainer"></div>
+        <button id="wisKnop" onclick="wisAlles()" style="background:#dc3545; display:none;">ALLES WISSEN</button>
+    </div>
+</div>
+
+<script>
+    let isAdmin = false;
+
+    function login() {
+        const u = document.getElementById('user').value;
+        const p = document.getElementById('pass').value;
+        if (u === "Infosima26" && p === "Simsim24!") { isAdmin = true; toonDashboard(); }
+        else if (u === "Medewerker01" && p === "Werknemer123!") { isAdmin = false; toonDashboard(); }
+        else alert("Foutieve gegevens");
+    }
+
+    function toonDashboard() {
+        document.getElementById('dashboard').style.display = 'block';
+        if(isAdmin) { document.getElementById('adminForm').style.display = 'block'; document.getElementById('wisKnop').style.display = 'block'; }
+        document.getElementById('loginScherm').style.display = 'none';
+        refresh();
+    }
+
+    function slaAanmeldingOp() {
+        let d = JSON.parse(localStorage.getItem('aanm') || '[]');
+        d.push({ouder:document.getElementById('ouder').value, type:document.getElementById('ouderType').value, kind:document.getElementById('kind').value, gesl:document.getElementById('geslacht').value, adres:document.getElementById('adres').value, tel:document.getElementById('telefoon').value, med:document.getElementById('medisch').value, betaald:false});
+        localStorage.setItem('aanm', JSON.stringify(d)); refresh();
+    }
+
+    function slaAanwezigheidOp() {
+        let d = JSON.parse(localStorage.getItem('aanw_lijst') || '[]');
+        d.push({kind:document.getElementById('kindAanw').value, datum:document.getElementById('datumAanw').value, status:document.getElementById('status').value});
+        localStorage.setItem('aanw_lijst', JSON.stringify(d)); refresh();
+    }
+
+    function slaUrenOp() {
+        let d = JSON.parse(localStorage.getItem('uren_lijst') || '[]');
+        d.push({datum:document.getElementById('datumUren').value, uren:parseInt(document.getElementById('urenInput').value), betaald:false});
+        localStorage.setItem('uren_lijst', JSON.stringify(d)); refresh();
+    }
+
+    function refresh() {
+        const aanm = JSON.parse(localStorage.getItem('aanm') || '[]');
+        const aanwLijst = JSON.parse(localStorage.getItem('aanw_lijst') || '[]');
+        const urenLijst = JSON.parse(localStorage.getItem('uren_lijst') || '[]');
+
+        document.getElementById('finBox').innerHTML = `<p><b>Totale Inkomsten: €${aanm.length * 20}</b> | <b>Totale Loonkosten: €${urenLijst.reduce((s, i) => s + (i.uren * 15), 0)}</b></p>`;
+
+        let stats = {};
+        aanwLijst.forEach(a => {
+            if(!stats[a.kind]) stats[a.kind] = {totaal: 0, aanwezig: 0};
+            stats[a.kind].totaal++;
+            if(a.status === 'Aanwezig') stats[a.kind].aanwezig++;
+        });
+
+        let html = "<h4>Aanmeldingen</h4><table><tr><th>Kind</th><th>Ouder</th><th>Betaald?</th></tr>";
+        aanm.forEach((a, i) => html += `<tr><td>${a.kind}</td><td>${a.ouder}</td><td>${isAdmin?`<button onclick="toggleB(${i})" style="background:${a.betaald?'#28a745':'#dc3545'}">${a.betaald?'Betaald':'Niet Betaald'}</button>`:a.betaald}</td></tr>`);
+
+        html += "</table><h4>Aanwezigheid & Percentage</h4><table><tr><th>Kind</th><th>Aanwezigheid %</th></tr>";
+        for(let k in stats) {
+            let p = ((stats[k].aanwezig/stats[k].totaal)*100);
+            let color = p >= 80 ? '#d4edda' : (p >= 50 ? '#fff3cd' : '#f8d7da');
+            html += `<tr style="background-color:${color}"><td>${k}</td><td>${p.toFixed(0)}%</td></tr>`;
+        }
+
+        html += "</table><h4>Urenregistratie</h4><table><tr><th>Datum</th><th>Uren</th><th>Loon</th><th>Uitbetaling</th></tr>";
+        urenLijst.forEach((u, i) => html += `<tr><td>${u.datum}</td><td>${u.uren}</td><td>€${u.uren*15}</td><td>${isAdmin?`<button onclick="toggleL(${i})" style="background:${u.betaald?'#28a745':'#dc3545'}">${u.betaald?'Ja':'Nee'}</button>`:u.betaald}</td></tr>`);
+
+        document.getElementById('tabelContainer').innerHTML = html + "</table>";
+    }
+
+    function toggleB(i) { let d=JSON.parse(localStorage.getItem('aanm')); d[i].betaald=!d[i].betaald; localStorage.setItem('aanm', JSON.stringify(d)); refresh(); }
+    function toggleL(i) { let d=JSON.parse(localStorage.getItem('uren_lijst')); d[i].betaald=!d[i].betaald; localStorage.setItem('uren_lijst', JSON.stringify(d)); refresh(); }
+    function wisAlles() { if(confirm("Alles wissen?")) { localStorage.clear(); location.reload(); } }
+</script>
+</body>
+</html>
