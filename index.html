@@ -2,134 +2,285 @@
 <html lang="nl">
 <head>
     <meta charset="UTF-8">
-    <title>Koranles Systeem</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Koranles.nl | Professionele Lessen</title>
     <style>
-        body { font-family: sans-serif; background-color: #f4f4f9; padding: 20px; }
-        .container { background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); max-width: 1000px; margin: auto; }
-        input, select { padding: 10px; margin: 5px 0; width: 100%; box-sizing: border-box; }
-        button { cursor: pointer; background: #6200ea; color: white; border: none; padding: 10px; border-radius: 5px; width: 100%; margin-top: 10px; font-weight: bold; }
-        table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 14px; }
-        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
-        th { background: #f8f9fa; }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            line-height: 1.6;
+        }
+        header {
+            background-color: #1a365d;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+        nav ul li {
+            margin-left: 20px;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        section {
+            padding: 40px 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .foto-galerij {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .foto-galerij img {
+            width: 31%;
+            height: auto;
+            border-radius: 5px;
+            background-color: #ddd;
+        }
+        .pakket-grid {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .pakket {
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 8px;
+            width: 30%;
+            text-align: center;
+            background-color: #f9f9f9;
+        }
+        .prijs {
+            font-size: 20px;
+            font-weight: bold;
+            color: #2b6cb0;
+        }
+        form {
+            background-color: #f7fafc;
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        input[type="text"], textarea, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #cbd5e0;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .radio-group {
+            margin-top: 10px;
+        }
+        .inline-label {
+            display: inline;
+            margin-left: 5px;
+            font-weight: normal;
+        }
+        .submit-btn {
+            background-color: #2b6cb0;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            margin-top: 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+        }
+        .submit-btn:hover {
+            background-color: #1a365d;
+        }
+        .info-box {
+            background-color: #ebf8ff;
+            border-left: 4px solid #3182ce;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 4px;
+        }
+        .admin-link {
+            display: block;
+            text-align: right;
+            margin-top: 15px;
+            font-size: 13px;
+        }
+        .admin-link a {
+            color: #718096;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        footer {
+            background-color: #2d3748;
+            color: white;
+            padding: 30px;
+            margin-top: 50px;
+        }
+        footer a {
+            color: #90cdf4;
+            text-decoration: none;
+        }
     </style>
 </head>
 <body>
 
-<div id="loginScherm" class="container">
-    <h2>Inloggen</h2>
-    <input type="text" id="user" placeholder="Gebruikersnaam">
-    <input type="password" id="pass" placeholder="Wachtwoord">
-    <button onclick="login()">Inloggen</button>
-</div>
+    <!-- Kopsectie -->
+    <header>
+        <div class="logo">Koranles.nl</div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#locatie">Locatie</a></li>
+                <li><a href="#tarieven">Tarieven</a></li>
+                <li><a href="#aanmelden">Aanmelden</a></li>
+            </ul>
+        </nav>
+    </header>
 
-<div id="dashboard" class="container" style="display:none;">
-    <h2>Dashboard</h2>
-    <button onclick="location.reload()" style="background:#6c757d;">Uitloggen</button>
-    <hr>
+    <!-- Voorpagina Fotosectie -->
+    <section id="home">
+        <h1>Welkom bij Koranles.nl</h1>
+        <p>Lessen met persoonlijke aandacht en structuur.</p>
+        <div class="foto-galerij">
+            <!-- Vervang deze bronnen later door je echte afbeeldingen -->
+            <img src="images/les1.jpg" alt="Koranles impressie 1">
+            <img src="images/les2.jpg" alt="Koranles impressie 2">
+            <img src="images/les3.jpg" alt="Koranles impressie 3">
+        </div>
+    </section>
 
-    <div id="adminForm" style="display:none;">
-        <h3>Admin: Nieuwe Aanmelding</h3>
-        <input type="text" id="ouder" placeholder="Naam Ouder">
-        <select id="ouderType"><option>Vader</option><option>Moeder</option></select>
-        <input type="text" id="kind" placeholder="Naam Kind">
-        <select id="geslacht"><option>Man</option><option>Vrouw</option></select>
-        <input type="text" id="adres" placeholder="Adres">
-        <input type="text" id="telefoon" placeholder="Telefoon">
-        <textarea id="medisch" placeholder="Medische gegevens"></textarea>
-        <button onclick="slaAanmeldingOp()">Aanmelding Opslaan</button>
-    </div>
+    <!-- Locatie Sectie -->
+    <section id="locatie">
+        <h2>Onze Locatie</h2>
+        <p>De lessen worden gegeven op de volgende locatie in Nederland:</p>
+        <div class="info-box">
+            <p><strong>Leslocatie:</strong> [Vul hier jouw lesadres of stad in]</p>
+        </div>
+    </section>
 
-    <h3>Medewerker: Registratie</h3>
-    <div style="background:#f9f9f9; padding:15px; border-radius:5px;">
-        <h4>Aanwezigheid Kind</h4>
-        <input type="text" id="kindAanw" placeholder="Naam Kind">
-        <input type="date" id="datumAanw">
-        <select id="status"><option>Aanwezig</option><option>Afwezig</option><option>Te laat</option></select>
-        <button onclick="slaAanwezigheidOp()" style="background:#28a745;">Aanwezigheid Opslaan</button>
+    <!-- Tarieven & Rekeninggegevens -->
+    <section id="tarieven">
+        <h2>Onze Maandelijkse Pakketten</h2>
+        <div class="pakket-grid">
+            <div class="pakket"><h3>1 Kind</h3><p class="prijs">&euro;20 / mnd</p></div>
+            <div class="pakket"><h3>2 Kinderen</h3><p class="prijs">&euro;30 / mnd</p></div>
+            <div class="pakket"><h3>3 Kinderen</h3><p class="prijs">&euro;50 / mnd</p></div>
+        </div>
+
+        <h3 style="margin-top: 30px;">Betalings- & Rekeninggegevens</h3>
+        <p>Indien u kiest voor een maandelijkse automatische afschrijving, kunt u gebruikmaken van de volgende bankgegevens:</p>
+        <div class="info-box" style="background-color: #f7fafc; border-left-color: #4a5568;">
+            <p><strong>Rekeninghouder:</strong> [Jouw Bedrijfs- of Eigen Naam]</p>
+            <p><strong>IBAN:</strong> [Jouw IBAN Rekeningnummer]</p>
+            <p><strong>BIC:</strong> [Jouw Bank BIC Code]</p>
+        </div>
+    </section>
+
+    <!-- Aanmeld- en Gezondheidsformulier -->
+    <section id="aanmelden">
+        <h2>Aanmeld- & Gezondheidsformulier</h2>
+        <form id="registrationForm" action="#" method="POST">
+            
+            <h3>1. Gegevens Ouder / Verzorger</h3>
+            <label for="naam_ouder">Naam Ouder/Verzorger:</label>
+            <input type="text" id="naam_ouder" name="naam_ouder" required>
+
+            <h3>2. Gegevens Kind(eren)</h3>
+            <label for="aantal_kinderen">Aantal kinderen dat u aanmeldt:</label>
+            <select id="aantal_kinderen" name="aantal_kinderen" required>
+                <option value="1">1 Kind (&euro;20/mnd)</option>
+                <option value="2">2 Kinderen (&euro;30/mnd)</option>
+                <option value="3">3 Kinderen (&euro;50/mnd)</option>
+            </select>
+
+            <label for="namen_kinderen">Naam / Namen van het kind / de kinderen:</label>
+            <textarea id="namen_kinderen" name="namen_kinderen" rows="3" required></textarea>
+
+            <h3>3. Medisch & Gezondheid (Vertrouwelijk)</h3>
+            <p style="font-size:0.9em; color:#555;">Vul hier eventuele allergie&euml;n, medicatie of belangrijke medische gegevens in waar de docent rekening mee moet houden.</p>
+            <label for="medische_gegevens">Medische opmerkingen / Gezondheidsgegevens:</label>
+            <textarea id="medische_gegevens" name="medische_gegevens" rows="4" placeholder="Bijv. astma, allergie&euml;n, medicijngebruik of 'Geen bijzonderheden'" required></textarea>
+
+            <h3>4. Betalingswijze</h3>
+            <label>Hoe wenst u te betalen?</label>
+            <div class="radio-group">
+                <input type="radio" id="contant" name="betaalmethode" value="contant" checked>
+                <label for="contant" class="inline-label">Contant op locatie</label>
+                <br><br>
+                <input type="radio" id="afschrijving" name="betaalmethode" value="afschrijving">
+                <label for="afschrijving" class="inline-label">Maandelijkse automatische afschrijving (via bovenstaande bankgegevens)</label>
+            </div>
+
+            <button type="submit" class="submit-btn">Definitief Aanmelden</button>
+        </form>
         
-        <h4>Urenregistratie</h4>
-        <input type="date" id="datumUren">
-        <input type="number" id="urenInput" placeholder="Aantal uren">
-        <button onclick="slaUrenOp()" style="background:#fd7e14;">Uren Opslaan</button>
-    </div>
+        <div class="admin-link">
+            <a href="admin.html" target="_blank">&rarr; Beheerdersportaal (Admin Login)</a>
+        </div>
+    </section>
 
-    <div id="overzichtPanel" style="margin-top:20px;">
-        <h3>Financieel & Overzicht</h3>
-        <div id="finBox"></div>
-        <div id="tabelContainer"></div>
-        <button id="wisKnop" onclick="wisAlles()" style="background:#dc3545; display:none;">ALLES WISSEN</button>
-    </div>
-</div>
+    <!-- Contactgegevens Footer -->
+    <footer>
+        <div style="display: flex; justify-content: space-between; flex-wrap: wrap;">
+            <div>
+                <h2>Contact &amp; Bereikbaarheid</h2>
+                <address style="font-style: normal;">
+                    <p><strong>E-mail primair:</strong> <a href="mailto:nasa2024.2003@outlook.com">nasa2024.2003@outlook.com</a></p>
+                    <p><strong>E-mail secundair:</strong> <a href="mailto:elmarzguiouinasreddine@gmail.com">elmarzguiouinasreddine@gmail.com</a></p>
+                    <p><strong>Telefoon:</strong> <a href="tel:+31687064622">+31 6 87064622</a></p>
+                    <p><strong>WhatsApp Direct:</strong> <a href="https://wa.me/31685256901" target="_blank">+31 6 85256901</a></p>
+                </address>
+            </div>
+            <div style="margin-top: 40px; width: 100%; border-top: 1px solid #4a5568; padding-top: 20px; text-align: center;">
+                <p>&copy; 2026 Koranles.nl. Alle rechten voorbehouden.</p>
+            </div>
+        </div>
+    </footer>
 
-<script>
-    let isAdmin = false;
+    <!-- JavaScript voor Formulierafhandeling -->
+    <script>
+        document.getElementById('registrationForm').addEventListener('submit', function(event) {
+            // Voorkom dat de pagina direct herlaadt
+            event.preventDefault();
 
-    function login() {
-        const u = document.getElementById('user').value;
-        const p = document.getElementById('pass').value;
-        if (u === "Infosima26" && p === "Simsim24!") { isAdmin = true; toonDashboard(); }
-        else if (u === "Medewerker01" && p === "Werknemer123!") { isAdmin = false; toonDashboard(); }
-        else alert("Foutieve gegevens");
-    }
+            // Gegevens ophalen uit het formulier
+            const ouderNaam = document.getElementById('naam_ouder').value;
+            const aantalKinderen = document.getElementById('aantal_kinderen').value;
+            const kinderenNamen = document.getElementById('namen_kinderen').value;
+            const medischeInfo = document.getElementById('medische_gegevens').value;
+            const betaalMethode = document.querySelector('input[name="betaalmethode"]:checked').value;
 
-    function toonDashboard() {
-        document.getElementById('dashboard').style.display = 'block';
-        if(isAdmin) { document.getElementById('adminForm').style.display = 'block'; document.getElementById('wisKnop').style.display = 'block'; }
-        document.getElementById('loginScherm').style.display = 'none';
-        refresh();
-    }
+            // Hier kun je later een API-koppeling (Fetch) maken om de data naar een database of e-mail te sturen.
+            // Voor nu simuleren we een succesvolle aanmelding:
 
-    function slaAanmeldingOp() {
-        let d = JSON.parse(localStorage.getItem('aanm') || '[]');
-        d.push({ouder:document.getElementById('ouder').value, type:document.getElementById('ouderType').value, kind:document.getElementById('kind').value, gesl:document.getElementById('geslacht').value, adres:document.getElementById('adres').value, tel:document.getElementById('telefoon').value, med:document.getElementById('medisch').value, betaald:false});
-        localStorage.setItem('aanm', JSON.stringify(d)); refresh();
-    }
+            alert(Bedankt voor de aanmelding, ${ouderNaam}!\n\nWe hebben de gegevens voor ${aantalKinderen} kind(eren) (${kinderenNamen}) goed ontvangen.\nGekozen betaalmethode: ${betaalMethode}.\n\nEr wordt zo snel mogelijk contact met u opgenomen.);
 
-    function slaAanwezigheidOp() {
-        let d = JSON.parse(localStorage.getItem('aanw_lijst') || '[]');
-        d.push({kind:document.getElementById('kindAanw').value, datum:document.getElementById('datumAanw').value, status:document.getElementById('status').value});
-        localStorage.setItem('aanw_lijst', JSON.stringify(d)); refresh();
-    }
-
-    function slaUrenOp() {
-        let d = JSON.parse(localStorage.getItem('uren_lijst') || '[]');
-        d.push({datum:document.getElementById('datumUren').value, uren:parseInt(document.getElementById('urenInput').value), betaald:false});
-        localStorage.setItem('uren_lijst', JSON.stringify(d)); refresh();
-    }
-
-    function refresh() {
-        const aanm = JSON.parse(localStorage.getItem('aanm') || '[]');
-        const aanwLijst = JSON.parse(localStorage.getItem('aanw_lijst') || '[]');
-        const urenLijst = JSON.parse(localStorage.getItem('uren_lijst') || '[]');
-
-        document.getElementById('finBox').innerHTML = `<p><b>Totale Inkomsten: €${aanm.length * 20}</b> | <b>Totale Loonkosten: €${urenLijst.reduce((s, i) => s + (i.uren * 15), 0)}</b></p>`;
-
-        let stats = {};
-        aanwLijst.forEach(a => {
-            if(!stats[a.kind]) stats[a.kind] = {totaal: 0, aanwezig: 0};
-            stats[a.kind].totaal++;
-            if(a.status === 'Aanwezig') stats[a.kind].aanwezig++;
+            // Formulier leegmaken na succesvolle aanmelding
+            this.reset();
         });
+    </script>
 
-        let html = "<h4>Aanmeldingen</h4><table><tr><th>Kind</th><th>Ouder</th><th>Betaald?</th></tr>";
-        aanm.forEach((a, i) => html += `<tr><td>${a.kind}</td><td>${a.ouder}</td><td>${isAdmin?`<button onclick="toggleB(${i})" style="background:${a.betaald?'#28a745':'#dc3545'}">${a.betaald?'Betaald':'Niet Betaald'}</button>`:a.betaald}</td></tr>`);
-
-        html += "</table><h4>Aanwezigheid & Percentage</h4><table><tr><th>Kind</th><th>Aanwezigheid %</th></tr>";
-        for(let k in stats) {
-            let p = ((stats[k].aanwezig/stats[k].totaal)*100);
-            let color = p >= 80 ? '#d4edda' : (p >= 50 ? '#fff3cd' : '#f8d7da');
-            html += `<tr style="background-color:${color}"><td>${k}</td><td>${p.toFixed(0)}%</td></tr>`;
-        }
-
-        html += "</table><h4>Urenregistratie</h4><table><tr><th>Datum</th><th>Uren</th><th>Loon</th><th>Uitbetaling</th></tr>";
-        urenLijst.forEach((u, i) => html += `<tr><td>${u.datum}</td><td>${u.uren}</td><td>€${u.uren*15}</td><td>${isAdmin?`<button onclick="toggleL(${i})" style="background:${u.betaald?'#28a745':'#dc3545'}">${u.betaald?'Ja':'Nee'}</button>`:u.betaald}</td></tr>`);
-
-        document.getElementById('tabelContainer').innerHTML = html + "</table>";
-    }
-
-    function toggleB(i) { let d=JSON.parse(localStorage.getItem('aanm')); d[i].betaald=!d[i].betaald; localStorage.setItem('aanm', JSON.stringify(d)); refresh(); }
-    function toggleL(i) { let d=JSON.parse(localStorage.getItem('uren_lijst')); d[i].betaald=!d[i].betaald; localStorage.setItem('uren_lijst', JSON.stringify(d)); refresh(); }
-    function wisAlles() { if(confirm("Alles wissen?")) { localStorage.clear(); location.reload(); } }
-</script>
 </body>
 </html>
